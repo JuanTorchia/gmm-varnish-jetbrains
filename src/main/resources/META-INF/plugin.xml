@@ -1,7 +1,7 @@
-<idea-plugin url="https://github.com/JuanTorchia/gmm-varnish-jetbrains">
+<idea-plugin url="https://gmmhub.net/products/vcl-config-jetbrains">
     <id>net.gmmhub.vcl</id>
     <name>VCL Config</name>
-    <vendor email="me@juanchi.dev" url="https://gmmhub.net/">GMM Software Solutions</vendor>
+    <vendor email="me@juanchi.dev" url="https://gmmhub.net/products/vcl-config-jetbrains">GMM Software Solutions</vendor>
 
     <description><![CDATA[
     Language support for Varnish Configuration Language (VCL) and Vinyl Cache in IntelliJ IDEA,
@@ -25,6 +25,11 @@
     <a href="https://marketplace.visualstudio.com/items?itemName=gmm.gmm-varnish-vscode">VCL Config for VS Code</a>
     and <a href="https://open-vsx.org/extension/gmm/gmm-varnish-vscode">Open VSX</a>.
     <br/><br/>
+    Documentation, examples and support:
+    <a href="https://github.com/JuanTorchia/gmm-varnish-jetbrains">GitHub</a> ·
+    <a href="https://github.com/JuanTorchia/gmm-varnish-jetbrains/discussions">Q&amp;A</a> ·
+    <a href="https://github.com/JuanTorchia/gmm-varnish-jetbrains/issues">Issue tracker</a>.
+    <br/><br/>
     <b>Requirement:</b> Node.js 22 or newer runs the bundled language server. If Node.js is not
     on PATH, set its executable under <i>Settings | Languages &amp; Frameworks | VCL Config</i>.
     Syntax highlighting remains available without Node.js.
@@ -33,13 +38,15 @@
     ]]></description>
 
     <change-notes><![CDATA[
-    <b>0.1.1</b>
+    <b>0.1.2</b>
     <ul>
-      <li>Bundles VCL Config language server 0.1.3, validated against 100 upstream Varnish programs.</li>
-      <li>Removes false positives for pipe mode, custom subroutines, <code>directors.lookup()</code> and <code>std.time()</code>.</li>
-      <li>Verifies compatibility with the minimum supported IDEs and current IntelliJ IDEA and PyCharm builds.</li>
+      <li>Bundles VCL Config language server 0.1.4, validated against 100 upstream Varnish programs and five documented example workflows.</li>
+      <li>Adds complete installation, compatibility, settings, troubleshooting and support documentation.</li>
+      <li>Aligns Marketplace keywords and support links with the VS Code and Open VSX listings.</li>
     </ul>
     ]]></change-notes>
+
+    <category>Developer Tools</category>
 
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.lsp</depends>

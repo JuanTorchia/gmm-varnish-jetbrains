@@ -66,6 +66,9 @@ jobs:
           chmod +x gradlew
           ./gradlew build verifyPlugin --no-daemon --stacktrace -PpluginVersion=$PLUGIN_VERSION
 
+      - name: Verify documented examples with the bundled language server
+        run: node scripts/check-examples.mjs
+
       - name: Sign plugin
         env:
           CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}

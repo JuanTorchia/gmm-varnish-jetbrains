@@ -1,32 +1,80 @@
 # VCL Config for JetBrains
 
-Varnish Configuration Language support for IntelliJ IDEA, PyCharm, WebStorm, and other JetBrains IDEs. The plugin uses the same language server as [VCL Config for VS Code](https://github.com/JuanTorchia/gmm-varnish-vscode).
+Varnish and Vinyl Cache language intelligence inside IntelliJ IDEA, PyCharm, WebStorm and other JetBrains IDEs: validate, navigate and migrate VCL without leaving the editor.
 
-![VCL diagnostics](screenshots/diagnostics.png)
+[![JetBrains Plugin](https://img.shields.io/jetbrains/plugin/v/37188-vcl-config?logo=jetbrains)](https://plugins.jetbrains.com/plugin/37188-vcl-config)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/37188-vcl-config)](https://plugins.jetbrains.com/plugin/37188-vcl-config)
+[![Build](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/build.yml/badge.svg)](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/build.yml)
+[![License](https://img.shields.io/github/license/JuanTorchia/gmm-varnish-jetbrains)](LICENSE)
+
+![VCL diagnostics in a JetBrains IDE](screenshots/diagnostics.png)
+
+## Install
+
+- [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37188-vcl-config) — select **Install**, or open **Settings › Plugins › Marketplace** and search for **VCL Config**.
+- [GMM Hub product page](https://gmmhub.net/products/vcl-config-jetbrains?utm_source=github&utm_medium=readme&utm_campaign=varnish-jetbrains).
+- Prefer VS Code, VSCodium or a compatible editor? Install from [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-varnish-vscode) or [Open VSX](https://open-vsx.org/extension/gmm/gmm-varnish-vscode).
+
+Requires a JetBrains IDE based on build **261.26222 or newer** and **Node.js 22+** to run the bundled language server. Syntax highlighting remains available without Node.js.
+
+## Features and examples
+
+| Workflow | Try it | What it demonstrates |
+| --- | --- | --- |
+| Validation, completion, hover and Reformat Code | [`examples/reverse-proxy/default.vcl`](examples/reverse-proxy/default.vcl) | Origin selection, cache bypasses and response TTL policy. |
+| Go to Declaration for backends, ACLs, subroutines and includes | [`examples/includes/default.vcl`](examples/includes/default.vcl) | Split VCL with an included backend definition. |
+| Common-mistake lint | [`examples/diagnostics/broken.vcl`](examples/diagnostics/broken.vcl) | Invalid returns, missing VMOD imports and variable-context errors. |
+| Varnish → Vinyl Cache 9.0 checks | [`examples/migration/vinyl-9.vcl`](examples/migration/vinyl-9.vcl) | Removed and deprecated variables with actionable diagnostics. |
+| Context-aware completion | [`examples/completion/starter.vcl`](examples/completion/starter.vcl) | Built-in subroutines, variables, actions and VMOD functions. |
+
+Every example is commented for people and opened by the real bundled language server in CI. Expected diagnostics are asserted from `# EXPECT:` annotations; see the [examples guide](examples/README.md).
 
 ## Features
 
-- VCL 4.0/4.1 and Vinyl Cache 9.0 syntax highlighting.
-- Live parse diagnostics and built-in subroutine return-action validation.
-- Context-aware completion and hover documentation for VCL variables, return actions, and `std`/`directors` VMOD functions.
-- Variable availability and read/write validation per subroutine.
-- Go to Definition for backends, ACLs, subroutines, and includes.
-- Lint for deprecated syntax, missing imports, unknown VMOD functions, unused backends, and read-only variables.
-- Varnish to Vinyl Cache 9.0 migration checks.
-- Reformat Code support.
+- VCL 4.0/4.1, Varnish Cache 7.7 and Vinyl Cache 9.0 syntax highlighting.
+- Live parse diagnostics, return-action validation and variable availability/read-write checks.
+- Context-aware completion and hover documentation for variables, actions and `std`/`directors` functions.
+- Go to Declaration for backends, ACLs, subroutines and includes.
+- Lint for deprecated syntax, missing imports, unknown VMOD functions and unused backends.
+- Varnish-to-Vinyl 9 migration checks and Reformat Code support.
 
-## Requirements
+## Settings
 
-Node.js 22 or newer must be available on PATH, or configured under **Settings › Languages & Frameworks › VCL Config**. The plugin bundles the language server and grammar; it never downloads executable code at runtime.
+Open **Settings › Languages & Frameworks › VCL Config**.
 
-## Development
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| Project target runtime | Same as all projects | Override the target only for the current project. |
+| All-project target runtime | Vinyl Cache 9.0 | Choose Varnish 4.0/4.1, Varnish 7.7 or Vinyl 9 semantics. |
+| Node.js executable | From `PATH` | Select a Node.js 22+ executable when automatic detection is unsuitable. |
+| Validate VCL files | On | Enable live diagnostics. |
+| Check Varnish to Vinyl Cache 9.0 upgrades | On | Enable removed/deprecated migration findings. |
+| Complete variables, VMOD functions, and return actions | On | Enable context-aware completion. |
 
-```sh
-./gradlew test buildPlugin verifyPlugin
-```
+This table is mapped directly to `VclSettings` and `VclConfigurable`; tests protect defaults and persistence.
 
-The released VSIX version, source commit and SHA-256 in `gradle.properties` pin the language server used by the build.
+## FAQ and troubleshooting
 
-## License
+### Why do I only get syntax highlighting?
+
+The IDE could not start Node.js. Install Node.js 22+ or select its executable under **Settings › Languages & Frameworks › VCL Config**, then choose **Tools › VCL Config › Restart VCL Language Server**.
+
+### Why is a diagnostic different from `varnishd -C`?
+
+Select the runtime that matches deployment. The plugin performs fast static analysis and does not replace compilation against the exact VMODs installed on your server.
+
+### How is the language server supplied?
+
+The build downloads the released VSIX version pinned in `gradle.properties`, checks its SHA-256, and bundles only the server and grammar. It never downloads executable code at runtime.
+
+### Does the plugin upload my configuration?
+
+No. It collects no telemetry, contacts no backend, and analyzes files locally.
+
+## Community and security
+
+- Ask usage questions in [Discussions](https://github.com/JuanTorchia/gmm-varnish-jetbrains/discussions).
+- Report reproducible bugs with the [bug form](https://github.com/JuanTorchia/gmm-varnish-jetbrains/issues/new?template=bug.yml).
+- Read [CONTRIBUTING](CONTRIBUTING.md), [SUPPORT](SUPPORT.md), [SECURITY](SECURITY.md), [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) and the [changelog](CHANGELOG.md).
 
 MIT © Juan Torchia / GMM Software Solutions.
