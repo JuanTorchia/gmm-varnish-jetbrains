@@ -1,0 +1,21 @@
+{
+  "name": "vcl",
+  "version": "0.0.1",
+  "contributes": {
+    "languages": [
+      {
+        "id": "vcl",
+        "aliases": ["VCL", "Varnish Configuration Language", "Vinyl Configuration Language"],
+        "extensions": [".vcl"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vcl",
+        "scopeName": "source.vcl",
+        "path": "./syntaxes/vcl.tmLanguage.json"
+      }
+    ]
+  }
+}
