@@ -9,6 +9,11 @@ on:
         description: Release tag to publish
         required: true
         type: string
+      first_upload_completed:
+        description: Skip Marketplace upload after the required first manual upload
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -61,7 +66,16 @@ jobs:
           chmod +x gradlew
           ./gradlew build verifyPlugin --no-daemon --stacktrace -PpluginVersion=$PLUGIN_VERSION
 
+      - name: Sign plugin
+        env:
+          CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
+        run: |
+          ./gradlew signPlugin --no-daemon --stacktrace -PpluginVersion=$PLUGIN_VERSION
+
       - name: Publish plugin
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.first_upload_completed) }}
         env:
           PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
           CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
@@ -70,8 +84,12 @@ jobs:
         run: |
           ./gradlew publishPlugin --no-daemon --stacktrace -PpluginVersion=$PLUGIN_VERSION
 
+      - name: Record completed first upload
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.first_upload_completed }}
+        run: echo "The signed first version was uploaded through the Marketplace form."
+
       - name: Attach plugin ZIP to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "$RELEASE_TAG" build/distributions/*.zip --clobber
+          gh release upload "$RELEASE_TAG" build/distributions/*-signed.zip --clobber
