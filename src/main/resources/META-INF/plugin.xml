@@ -1,0 +1,70 @@
+<idea-plugin url="https://github.com/JuanTorchia/gmm-varnish-jetbrains">
+    <id>net.gmmhub.vcl</id>
+    <name>VCL Config</name>
+    <vendor email="me@juanchi.dev" url="https://gmmhub.net/">GMM Software Solutions</vendor>
+
+    <description><![CDATA[
+    Language support for Varnish Configuration Language (VCL) and Vinyl Cache in IntelliJ IDEA,
+    PyCharm, WebStorm and other JetBrains IDEs.
+    <br/><br/>
+    <b>Features</b>
+    <ul>
+      <li>VCL 4.0/4.1 and Vinyl Cache 9.0 syntax highlighting.</li>
+      <li>Live parse diagnostics and validation of return actions for each built-in subroutine.</li>
+      <li>Context-aware completion for <code>req</code>, <code>bereq</code>, <code>beresp</code>,
+          <code>resp</code>, <code>obj</code>, return actions, and the <code>std</code>/<code>directors</code> VMODs.</li>
+      <li>Variable availability and read/write checks per subroutine.</li>
+      <li>Hover documentation and Go to Definition for backends, ACLs, subroutines, and includes.</li>
+      <li>Lint for deprecated syntax, missing imports, unknown VMOD functions, invalid returns,
+          unused backends, and attempts to unset read-only variables.</li>
+      <li>Varnish to Vinyl Cache 9.0 upgrade checks, including removed
+          <code>beresp.storage_hint</code> and deprecated <code>req.ttl</code>.</li>
+      <li>Reformat Code support through the bundled language server.</li>
+    </ul>
+    Powered by the same language server as
+    <a href="https://marketplace.visualstudio.com/items?itemName=gmm.gmm-varnish-vscode">VCL Config for VS Code</a>
+    and <a href="https://open-vsx.org/extension/gmm/gmm-varnish-vscode">Open VSX</a>.
+    <br/><br/>
+    <b>Requirement:</b> Node.js (current LTS) runs the bundled language server. If Node.js is not
+    on PATH, set its executable under <i>Settings | Languages &amp; Frameworks | VCL Config</i>.
+    Syntax highlighting remains available without Node.js.
+    <br/><br/>
+    Keywords: Varnish, VCL, Vinyl Cache, reverse proxy, caching, CDN, edge, configuration, lint, LSP.
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <b>0.1.0</b>
+    <ul>
+      <li>Initial release with VCL highlighting, diagnostics, completion, hover, navigation, formatting, and Vinyl Cache 9.0 migration checks.</li>
+      <li>Bundles VCL Config language server 0.1.0.</li>
+    </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lsp</depends>
+    <depends>org.jetbrains.plugins.textmate</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <platform.lsp.integrationProvider implementation="net.gmmhub.vcl.VclLspIntegrationProvider"/>
+        <fileType name="textmate" extensions="vcl"/>
+        <fileTypeOverrider implementation="net.gmmhub.vcl.VclFileTypeOverrider"/>
+        <textmate.bundleProvider implementation="net.gmmhub.vcl.VclTextMateBundleProvider"/>
+        <lang.syntaxHighlighterFactory language="textmate" order="first"
+                                       implementationClass="net.gmmhub.vcl.VclSyntaxHighlighterFactory"/>
+        <projectConfigurable parentId="language"
+                             instance="net.gmmhub.vcl.VclConfigurable"
+                             id="net.gmmhub.vcl.settings"
+                             displayName="VCL Config"/>
+        <notificationGroup id="VCL Language Support" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="net.gmmhub.vcl.Tools" text="VCL Config" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="net.gmmhub.vcl.SelectVersion" class="net.gmmhub.vcl.VclSelectVersionAction"
+                    text="Select Target Runtime…"/>
+            <action id="net.gmmhub.vcl.RestartServer" class="net.gmmhub.vcl.VclRestartServerAction"
+                    text="Restart VCL Language Server"/>
+        </group>
+    </actions>
+</idea-plugin>
