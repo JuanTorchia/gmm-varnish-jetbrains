@@ -25,7 +25,7 @@
     <a href="https://marketplace.visualstudio.com/items?itemName=gmm.gmm-varnish-vscode">VCL Config for VS Code</a>
     and <a href="https://open-vsx.org/extension/gmm/gmm-varnish-vscode">Open VSX</a>.
     <br/><br/>
-    <b>Requirement:</b> Node.js (current LTS) runs the bundled language server. If Node.js is not
+    <b>Requirement:</b> Node.js 22 or newer runs the bundled language server. If Node.js is not
     on PATH, set its executable under <i>Settings | Languages &amp; Frameworks | VCL Config</i>.
     Syntax highlighting remains available without Node.js.
     <br/><br/>
@@ -33,10 +33,11 @@
     ]]></description>
 
     <change-notes><![CDATA[
-    <b>0.1.0</b>
+    <b>0.1.1</b>
     <ul>
-      <li>Initial release with VCL highlighting, diagnostics, completion, hover, navigation, formatting, and Vinyl Cache 9.0 migration checks.</li>
-      <li>Bundles VCL Config language server 0.1.0.</li>
+      <li>Bundles VCL Config language server 0.1.3, validated against 100 upstream Varnish programs.</li>
+      <li>Removes false positives for pipe mode, custom subroutines, <code>directors.lookup()</code> and <code>std.time()</code>.</li>
+      <li>Verifies compatibility with the minimum supported IDEs and current IntelliJ IDEA and PyCharm builds.</li>
     </ul>
     ]]></change-notes>
 

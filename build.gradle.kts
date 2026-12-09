@@ -22,7 +22,7 @@ plugins {
 }
 
 group = "net.gmmhub"
-version = project.findProperty("pluginVersion")?.toString() ?: "0.1.0"
+version = project.findProperty("pluginVersion")?.toString() ?: "0.1.1"
 
 repositories {
     mavenCentral()
@@ -36,6 +36,7 @@ dependencies {
         intellijIdea("2026.1.4")
         bundledPlugin("org.jetbrains.plugins.textmate")
         testFramework(TestFrameworkType.Platform)
+        pluginVerifier()
     }
 
     testImplementation("junit:junit:4.13.2")
@@ -50,6 +51,7 @@ java {
 // The language server and grammar come from a released gmm-varnish-vscode VSIX (Open VSX),
 // pinned by version and SHA-256 in gradle.properties. See README "Bundled language server" to bump it.
 val vclServerVersion = providers.gradleProperty("vclServerVersion").get()
+val vclServerSourceCommit = providers.gradleProperty("vclServerSourceCommit").get()
 val vclServerSha256 = providers.gradleProperty("vclServerSha256").get()
 val localVclServerVsix = providers.gradleProperty("vclServerVsix")
 val vclServerVsix = layout.buildDirectory.file("vcl-server/gmm-varnish-vscode-$vclServerVersion.vsix")
@@ -62,6 +64,7 @@ val downloadLanguageServer = tasks.register("downloadLanguageServer") {
     val expectedSha256 = vclServerSha256
     val vsix = vclServerVsix
     inputs.property("version", version)
+    inputs.property("sourceCommit", vclServerSourceCommit)
     inputs.property("sha256", expectedSha256)
     inputs.property("localVsix", localVclServerVsix.orNull ?: "")
     outputs.file(vsix)
@@ -164,7 +167,8 @@ intellijPlatform {
                 localIdes.split(",").forEach { local(file(it.trim())) }
             } else {
                 create(IntelliJPlatformType.IntellijIdea, "2026.1.4")
-                create(IntelliJPlatformType.IntellijIdea, "2026.2.3")
+                create(IntelliJPlatformType.IntellijIdea, "263.7307.44")
+                create(IntelliJPlatformType.PyCharm, "263.7307.50")
             }
         }
     }
