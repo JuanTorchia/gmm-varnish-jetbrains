@@ -48,7 +48,7 @@ class VclLspIntegrationProvider : LspIntegrationProvider, PluginAware {
             )
             NodeLookup.NotOnPath -> notifyNodeUnavailable(
                 project,
-                "Node.js was not found on PATH. Install Node.js (LTS) or set its path in the VCL settings.",
+                "Node.js 22 or newer was not found on PATH. Install Node.js or set its path in the VCL settings.",
             )
         }
     }

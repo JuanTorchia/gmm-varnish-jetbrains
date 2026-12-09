@@ -17,7 +17,7 @@ Varnish Configuration Language support for IntelliJ IDEA, PyCharm, WebStorm, and
 
 ## Requirements
 
-Node.js current LTS must be available on PATH, or configured under **Settings › Languages & Frameworks › VCL Config**. The plugin bundles the language server and grammar; it never downloads executable code at runtime.
+Node.js 22 or newer must be available on PATH, or configured under **Settings › Languages & Frameworks › VCL Config**. The plugin bundles the language server and grammar; it never downloads executable code at runtime.
 
 ## Development
 
@@ -25,7 +25,7 @@ Node.js current LTS must be available on PATH, or configured under **Settings �
 ./gradlew test buildPlugin verifyPlugin
 ```
 
-The released VSIX version and SHA-256 in `gradle.properties` pin the language server used by the build.
+The released VSIX version, source commit and SHA-256 in `gradle.properties` pin the language server used by the build.
 
 ## License
 

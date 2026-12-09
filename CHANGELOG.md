@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-09
+
+- Bundle VCL Config language server 0.1.3, validated against 100 upstream Varnish programs.
+- Remove false positives for pipe mode, custom subroutines, `directors.lookup()` and `std.time()`.
+- Verify compatibility with the minimum supported IDEs and the latest IntelliJ IDEA and PyCharm builds.
+
 ## 0.1.0 — 2026-12-09
 
 - Initial VCL Config release for JetBrains IDEs.
