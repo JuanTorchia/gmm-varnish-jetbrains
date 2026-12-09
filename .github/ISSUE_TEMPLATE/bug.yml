@@ -1,0 +1,43 @@
+name: Bug report
+description: Report reproducible incorrect behavior in VCL Config.
+title: "[Bug]: "
+labels: [bug, needs-triage]
+body:
+  - type: input
+    id: version
+    attributes: { label: Plugin version, placeholder: "0.1.2" }
+    validations: { required: true }
+  - type: input
+    id: ide
+    attributes: { label: IDE and build, placeholder: "IntelliJ IDEA 2026.1.4 / build 261.x" }
+    validations: { required: true }
+  - type: input
+    id: os
+    attributes: { label: Operating system, placeholder: "Ubuntu 24.04 / Windows 11 / macOS 15" }
+    validations: { required: true }
+  - type: input
+    id: node
+    attributes: { label: Node.js version and path, placeholder: "22.x from PATH" }
+    validations: { required: true }
+  - type: dropdown
+    id: target
+    attributes: { label: VCL target, options: [Varnish 4.0, Varnish 4.1, Varnish 7.7, Vinyl 9.0] }
+    validations: { required: true }
+  - type: textarea
+    id: sample
+    attributes: { label: Minimal VCL sample, render: vcl, description: Remove secrets and internal hostnames. }
+    validations: { required: true }
+  - type: textarea
+    id: behavior
+    attributes: { label: Expected and actual behavior }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes: { label: IDE and language-server logs, description: Remove sensitive data. }
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I reproduced this with the latest release and removed sensitive information.
+          required: true

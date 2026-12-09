@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-09
+
+- Bundle VCL Config language server 0.1.4.
+- Connect each documented feature to a realistic, commented VCL example.
+- Verify every example and its expected diagnostics against the bundled language server in CI.
+- Add complete installation, compatibility, settings, troubleshooting and community guidance.
+
 ## 0.1.1 — 2026-12-09
 
 - Bundle VCL Config language server 0.1.3, validated against 100 upstream Varnish programs.
