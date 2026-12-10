@@ -9,16 +9,20 @@
     <br/><br/>
     <b>Features</b>
     <ul>
-      <li>VCL 4.0/4.1 and Vinyl Cache 9.0 syntax highlighting.</li>
+      <li>VCL 4.0/4.1, Varnish Cache 7.7 and Vinyl Cache 9.0/9.1 syntax highlighting and validation targets.</li>
       <li>Live parse diagnostics and validation of return actions for each built-in subroutine.</li>
       <li>Context-aware completion for <code>req</code>, <code>bereq</code>, <code>beresp</code>,
-          <code>resp</code>, <code>obj</code>, return actions, and the <code>std</code>/<code>directors</code> VMODs.</li>
+          <code>resp</code>, <code>obj</code>, return actions, and every VMOD bundled with Vinyl Cache
+          (<code>std</code>, <code>directors</code>, <code>blob</code>, <code>cookie</code>, <code>h2</code>,
+          <code>math</code>, <code>proxy</code>, <code>purge</code>, <code>unix</code>) with signatures generated
+          from the official interface files.</li>
       <li>Variable availability and read/write checks per subroutine.</li>
       <li>Hover documentation and Go to Definition for backends, ACLs, subroutines, and includes.</li>
       <li>Lint for deprecated syntax, missing imports, unknown VMOD functions, invalid returns,
-          unused backends, and attempts to unset read-only variables.</li>
-      <li>Varnish to Vinyl Cache 9.0 upgrade checks, including removed
-          <code>beresp.storage_hint</code> and deprecated <code>req.ttl</code>.</li>
+          unused backends (directors' <code>.add_backend()</code> included), and attempts to unset read-only variables.</li>
+      <li>Varnish to Vinyl Cache 9.x upgrade checks, including removed
+          <code>beresp.storage_hint</code>, deprecated <code>req.ttl</code> and the <code>std</code>
+          conversion functions removed in Varnish Cache 8.0.</li>
       <li>Reformat Code support through the bundled language server.</li>
     </ul>
     Powered by the same language server as
@@ -38,11 +42,16 @@
     ]]></description>
 
     <change-notes><![CDATA[
-    <b>0.1.2</b>
+    <b>0.2.0</b>
     <ul>
-      <li>Bundles VCL Config language server 0.1.4, validated against 100 upstream Varnish programs and five documented example workflows.</li>
-      <li>Adds complete installation, compatibility, settings, troubleshooting and support documentation.</li>
-      <li>Aligns Marketplace keywords and support links with the VS Code and Open VSX listings.</li>
+      <li>Adds the Vinyl Cache 9.1 target.</li>
+      <li>Bundles VCL Config language server 0.2.0: a VMOD catalog generated from the official
+          Varnish/Vinyl Cache interface files, with every <code>std</code> function,
+          <code>directors.fallback()</code> and seven more bundled VMODs.</li>
+      <li>Removes false positives for <code>std.cache_req_body()</code>, <code>std.getenv()</code>,
+          <code>std.syslog()</code>, <code>std.bytes()</code> and backends added to a director.</li>
+      <li>Reports <code>std.real2integer()</code> and the other functions removed in Varnish Cache 8.0
+          on Vinyl Cache targets.</li>
     </ul>
     ]]></change-notes>
 

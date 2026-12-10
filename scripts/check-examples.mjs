@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const examples = path.join(root, 'examples');
 const serverFile = path.join(root, 'build/vcl-server/extension/server/out/server.js');
-const files = ['reverse-proxy/default.vcl', 'includes/default.vcl', 'includes/backends.vcl', 'diagnostics/broken.vcl', 'migration/vinyl-9.vcl', 'completion/starter.vcl'];
+const files = ['reverse-proxy/default.vcl', 'directors/default.vcl', 'includes/default.vcl', 'includes/backends.vcl', 'diagnostics/broken.vcl', 'migration/vinyl-9.vcl', 'completion/starter.vcl'];
 if (!fs.existsSync(serverFile)) throw new Error('Bundled language server is missing; run ./gradlew extractLanguageServer first');
 
 const child = spawn(process.execPath, [serverFile, '--stdio'], { stdio: ['pipe', 'pipe', 'pipe'] });
