@@ -22,21 +22,22 @@ Requires a JetBrains IDE based on build **261.26222 or newer** and **Node.js 22+
 | Workflow | Try it | What it demonstrates |
 | --- | --- | --- |
 | Validation, completion, hover and Reformat Code | [`examples/reverse-proxy/default.vcl`](examples/reverse-proxy/default.vcl) | Origin selection, cache bypasses and response TTL policy. |
+| Bundled VMOD catalog | [`examples/directors/default.vcl`](examples/directors/default.vcl) | A fallback director with `std.cache_req_body()`, `std.getenv()`, `std.syslog()` and `std.bytes()`, and no false positives. |
 | Go to Declaration for backends, ACLs, subroutines and includes | [`examples/includes/default.vcl`](examples/includes/default.vcl) | Split VCL with an included backend definition. |
 | Common-mistake lint | [`examples/diagnostics/broken.vcl`](examples/diagnostics/broken.vcl) | Invalid returns, missing VMOD imports and variable-context errors. |
-| Varnish → Vinyl Cache 9.0 checks | [`examples/migration/vinyl-9.vcl`](examples/migration/vinyl-9.vcl) | Removed and deprecated variables with actionable diagnostics. |
+| Varnish → Vinyl Cache 9.x checks | [`examples/migration/vinyl-9.vcl`](examples/migration/vinyl-9.vcl) | Removed and deprecated variables and removed `std` functions with actionable diagnostics. |
 | Context-aware completion | [`examples/completion/starter.vcl`](examples/completion/starter.vcl) | Built-in subroutines, variables, actions and VMOD functions. |
 
 Every example is commented for people and opened by the real bundled language server in CI. Expected diagnostics are asserted from `# EXPECT:` annotations; see the [examples guide](examples/README.md).
 
 ## Features
 
-- VCL 4.0/4.1, Varnish Cache 7.7 and Vinyl Cache 9.0 syntax highlighting.
+- VCL 4.0/4.1, Varnish Cache 7.7, Vinyl Cache 9.0 and Vinyl Cache 9.1 targets.
 - Live parse diagnostics, return-action validation and variable availability/read-write checks.
-- Context-aware completion and hover documentation for variables, actions and `std`/`directors` functions.
+- Context-aware completion and hover documentation for variables, actions and the VMODs bundled with Vinyl Cache (`std`, `directors`, `blob`, `cookie`, `h2`, `math`, `proxy`, `purge`, `unix`), with signatures generated from the official `.vcc` interface files.
 - Go to Declaration for backends, ACLs, subroutines and includes.
-- Lint for deprecated syntax, missing imports, unknown VMOD functions and unused backends.
-- Varnish-to-Vinyl 9 migration checks and Reformat Code support.
+- Lint for deprecated syntax, missing imports, unknown VMOD functions, functions newer than the selected target, and unused backends (`.add_backend()` counts as use).
+- Varnish-to-Vinyl 9 migration checks, including the `std` functions removed in Varnish Cache 8.0, and Reformat Code support.
 
 ## Settings
 
@@ -45,10 +46,10 @@ Open **Settings › Languages & Frameworks › VCL Config**.
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | Project target runtime | Same as all projects | Override the target only for the current project. |
-| All-project target runtime | Vinyl Cache 9.0 | Choose Varnish 4.0/4.1, Varnish 7.7 or Vinyl 9 semantics. |
+| All-project target runtime | Vinyl Cache 9.0 | Choose Varnish 4.0/4.1, Varnish 7.7, Vinyl 9.0 or Vinyl 9.1 semantics. |
 | Node.js executable | From `PATH` | Select a Node.js 22+ executable when automatic detection is unsuitable. |
 | Validate VCL files | On | Enable live diagnostics. |
-| Check Varnish to Vinyl Cache 9.0 upgrades | On | Enable removed/deprecated migration findings. |
+| Check Varnish to Vinyl Cache 9.x upgrades | On | Enable removed/deprecated migration findings. |
 | Complete variables, VMOD functions, and return actions | On | Enable context-aware completion. |
 
 This table is mapped directly to `VclSettings` and `VclConfigurable`; tests protect defaults and persistence.

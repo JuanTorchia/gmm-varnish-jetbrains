@@ -47,6 +47,7 @@ class VclSettings : SimplePersistentStateComponent<VclSettings.SettingsState>(Se
             "varnish-4.1" to "Varnish VCL 4.1",
             "varnish-7.7" to "Varnish Cache 7.7",
             "vinyl-9.0" to "Vinyl Cache 9.0 (recommended)",
+            "vinyl-9.1" to "Vinyl Cache 9.1",
         )
         fun getInstance(): VclSettings = service()
     }

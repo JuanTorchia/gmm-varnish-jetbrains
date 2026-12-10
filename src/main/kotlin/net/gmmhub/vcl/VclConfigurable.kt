@@ -34,7 +34,7 @@ class VclConfigurable(private val project: Project) : BoundConfigurable("VCL Con
                     .bindText(settings::nodePath).align(AlignX.FILL)
             }
             row { checkBox("Validate VCL files").bindSelected(settings::validationEnabled) }
-            row { checkBox("Check Varnish to Vinyl Cache 9.0 upgrades").bindSelected(settings::upgradeChecks) }
+            row { checkBox("Check Varnish to Vinyl Cache 9.x upgrades").bindSelected(settings::upgradeChecks) }
             row { checkBox("Complete variables, VMOD functions, and return actions").bindSelected(settings::completionEnabled) }
         }
     }

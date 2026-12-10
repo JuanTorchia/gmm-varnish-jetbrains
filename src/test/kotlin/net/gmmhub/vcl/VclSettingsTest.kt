@@ -6,7 +6,7 @@ import org.junit.Test
 
 class VclSettingsTest {
     @Test fun `publishes supported runtimes`() {
-        assertEquals(listOf("varnish-4.0", "varnish-4.1", "varnish-7.7", "vinyl-9.0"), VclSettings.SUPPORTED_VERSIONS.keys.toList())
+        assertEquals(listOf("varnish-4.0", "varnish-4.1", "varnish-7.7", "vinyl-9.0", "vinyl-9.1"), VclSettings.SUPPORTED_VERSIONS.keys.toList())
         assertEquals("vinyl-9.0", VclSettings.DEFAULT_VERSION)
     }
 

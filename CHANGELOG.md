@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-10
+
+- Add the Vinyl Cache 9.1 target.
+- Bundle VCL Config language server 0.2.0, whose VMOD catalog is generated from the official `.vcc` files of Varnish Cache 7.7.3 and Vinyl Cache 9.0.2/9.1.0.
+- Recognize every `std` function and `directors.fallback()`, and add `blob`, `cookie`, `h2`, `math`, `proxy`, `purge` and `unix` with signatures; stop accepting the non-existent `std.itoa()`, `std.set_ip()`, `std.strlen()` and `std.suffix()`.
+- Count backends added to a director with `.add_backend()` as used.
+- Report `std.real2integer()`, `std.real2time()`, `std.time2integer()` and `std.time2real()` on Vinyl Cache targets.
+- Add a fallback-director example verified against the bundled server in CI.
+
 ## 0.1.2 — 2026-12-09
 
 - Bundle VCL Config language server 0.1.4.
