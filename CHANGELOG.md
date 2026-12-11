@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-11
+
+- Bundle VCL Config language server 0.3.0.
+- Fix the formatter adding a line break at the end of the file on every run, re-indenting the contents of long strings such as a `probe` `.request`, and counting braces inside strings and comments.
+- Add the Vinyl Cache 9.1 variables `req0.*`, `beresp.esi_*`, `resp.esi_include_onerror` and `resp.storage` (in `vcl_synth`), the `obj.hfm`, `obj.hfp` and `obj.uncacheable` ban variables, the built-in `vcl_beresp_http10` subroutine and the `QUERY` method to completion, hover and validation.
+- Remove false positives for `return (error)` in `vcl_backend_fetch`, `return (pass)` and `return (error)` in `vcl_backend_response`, and client or backend variables such as `req.backend_hint` and `bereq.method` used outside `vcl_recv` or `vcl_backend_fetch`.
+
 ## 0.2.0 — 2026-12-10
 
 - Add the Vinyl Cache 9.1 target.
