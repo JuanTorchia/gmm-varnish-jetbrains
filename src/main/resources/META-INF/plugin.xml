@@ -42,16 +42,17 @@
     ]]></description>
 
     <change-notes><![CDATA[
-    <b>0.2.0</b>
+    <b>0.3.0</b>
     <ul>
-      <li>Adds the Vinyl Cache 9.1 target.</li>
-      <li>Bundles VCL Config language server 0.2.0: a VMOD catalog generated from the official
-          Varnish/Vinyl Cache interface files, with every <code>std</code> function,
-          <code>directors.fallback()</code> and seven more bundled VMODs.</li>
-      <li>Removes false positives for <code>std.cache_req_body()</code>, <code>std.getenv()</code>,
-          <code>std.syslog()</code>, <code>std.bytes()</code> and backends added to a director.</li>
-      <li>Reports <code>std.real2integer()</code> and the other functions removed in Varnish Cache 8.0
-          on Vinyl Cache targets.</li>
+      <li>Bundles VCL Config language server 0.3.0.</li>
+      <li>Formatting is idempotent and keeps long strings (such as a <code>probe</code> <code>.request</code>),
+          inline C and comments byte for byte; braces inside strings and comments no longer change the indentation.</li>
+      <li>Adds the Vinyl Cache 9.1 variables <code>req0.*</code>, <code>beresp.esi_*</code>,
+          <code>resp.esi_include_onerror</code> and <code>resp.storage</code>, the <code>obj.hfm</code>,
+          <code>obj.hfp</code> and <code>obj.uncacheable</code> ban variables, <code>vcl_beresp_http10</code>
+          and the <code>QUERY</code> method.</li>
+      <li>Removes false positives for <code>return (error)</code> in backend subroutines and for client or
+          backend variables used outside <code>vcl_recv</code> or <code>vcl_backend_fetch</code>.</li>
     </ul>
     ]]></change-notes>
 
