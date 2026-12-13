@@ -19,6 +19,7 @@ import com.intellij.platform.lsp.api.customization.LspDiagnosticsCustomizer
 import com.intellij.platform.lsp.api.customization.LspDiagnosticsSupport
 import com.intellij.platform.lsp.api.customization.LspFormattingCustomizer
 import com.intellij.platform.lsp.api.customization.LspFormattingSupport
+import net.gmmhub.vcl.rating.RatingPrompt
 import org.eclipse.lsp4j.ConfigurationItem
 import org.eclipse.lsp4j.Diagnostic
 import java.io.File
@@ -41,6 +42,7 @@ class VclLspIntegrationProvider : LspIntegrationProvider, PluginAware {
             is NodeLookup.Found -> {
                 val serverScript = VclPlugin.serverScript(plugin.pluginPath)
                 clientStarter.ensureClientStarted(VclLspClientDescriptor(project, node.executable, serverScript))
+                RatingPrompt.getInstance().onSuccessfulUse(project)
             }
             is NodeLookup.ConfiguredPathInvalid -> notifyNodeUnavailable(
                 project,

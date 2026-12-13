@@ -1,10 +1,12 @@
 package net.gmmhub.vcl
 
+import com.intellij.ide.BrowserUtil
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.project.DumbAwareAction
 import com.intellij.openapi.ui.popup.JBPopupFactory
 import com.intellij.ui.dsl.listCellRenderer.textListCellRenderer
+import net.gmmhub.vcl.rating.RatingPrompt
 
 abstract class VclProjectAction : DumbAwareAction() {
     override fun getActionUpdateThread(): ActionUpdateThread = ActionUpdateThread.BGT
@@ -38,6 +40,25 @@ class VclSelectVersionAction : VclProjectAction() {
                 projectSettings.version = version
                 VclLspIntegrationProvider.restart(project)
             }
+            .createPopup()
+            .showInBestPositionFor(e.dataContext)
+    }
+}
+
+class VclGitHubLinksAction : DumbAwareAction() {
+    private val links = linkedMapOf(
+        "Star on GitHub" to RatingPrompt.REPO_URL,
+        "Report an issue" to "${RatingPrompt.REPO_URL}/issues/new/choose",
+        "Ask in Discussions" to "${RatingPrompt.REPO_URL}/discussions",
+    )
+
+    override fun getActionUpdateThread() = ActionUpdateThread.BGT
+
+    override fun actionPerformed(e: AnActionEvent) {
+        JBPopupFactory.getInstance()
+            .createPopupChooserBuilder(links.keys.toList())
+            .setTitle("VCL Config on GitHub")
+            .setItemChosenCallback { BrowserUtil.browse(links.getValue(it)) }
             .createPopup()
             .showInBestPositionFor(e.dataContext)
     }
