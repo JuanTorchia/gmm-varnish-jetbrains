@@ -1,9 +1,11 @@
-<idea-plugin url="https://gmmhub.net/products/vcl-config-jetbrains">
+<idea-plugin url="https://github.com/JuanTorchia/gmm-varnish-jetbrains">
     <id>net.gmmhub.vcl</id>
     <name>VCL Config</name>
-    <vendor email="me@juanchi.dev" url="https://gmmhub.net/products/vcl-config-jetbrains">GMM Software Solutions</vendor>
+    <vendor email="me@juanchi.dev" url="https://github.com/JuanTorchia/gmm-varnish-jetbrains">GMM Software Solutions</vendor>
 
     <description><![CDATA[
+    <a href="https://github.com/JuanTorchia/gmm-varnish-jetbrains">Open source on GitHub</a>. If it helps you, a star helps others find it.
+    <br/><br/>
     Language support for Varnish Configuration Language (VCL) and Vinyl Cache in IntelliJ IDEA,
     PyCharm, WebStorm and other JetBrains IDEs.
     <br/><br/>
@@ -42,6 +44,14 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.4.1</b>
+    <ul>
+      <li><i>Help | VCL Config: Star on GitHub / Report Issue</i> opens the repository, the issue tracker or
+          GitHub Discussions.</li>
+      <li>An occasional notification asks for a Marketplace rating or a GitHub star: only after five days of use over
+          two weeks, never in the first session, at most twice, with <i>Later</i> and <i>Don't ask again</i>. No
+          telemetry or network calls.</li>
+    </ul>
     <b>0.4.0</b>
     <ul>
       <li>Bundles VCL Config language server 0.4.0.</li>
@@ -80,5 +90,11 @@
             <action id="net.gmmhub.vcl.RestartServer" class="net.gmmhub.vcl.VclRestartServerAction"
                     text="Restart VCL Language Server"/>
         </group>
+        <action id="net.gmmhub.vcl.GitHubLinks" class="net.gmmhub.vcl.VclGitHubLinksAction"
+                text="VCL Config: Star on GitHub / Report Issue…"
+                description="Star the VCL Config repository, report an issue or ask a question on GitHub"
+                icon="AllIcons.Vcs.Vendors.Github">
+            <add-to-group group-id="HelpMenu" anchor="last"/>
+        </action>
     </actions>
 </idea-plugin>

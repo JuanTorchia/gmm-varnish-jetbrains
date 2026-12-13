@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 — 2026-12-13
+
+- Add **Help › VCL Config: Star on GitHub / Report Issue**, which opens the repository, the issue tracker or GitHub Discussions.
+- Occasionally ask for a Marketplace rating or a GitHub star: only after five days of use over two weeks, never in the first session, at most twice, with **Later** and **Don't ask again**. No telemetry or network calls.
+- Point the Marketplace plugin and vendor links to the GitHub repository.
+
 ## 0.4.0 — 2026-12-13
 
 - Bundle VCL Config language server 0.4.0.
