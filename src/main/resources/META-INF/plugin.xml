@@ -44,6 +44,15 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.4.2</b>
+    <ul>
+      <li>Bundles VCL Config language server 0.5.1.</li>
+      <li>Accepts <code>return (vcl(label))</code> in <code>vcl_recv</code> and <code>return (fail)</code> in
+          <code>vcl_hash</code> and <code>vcl_purge</code>, as the Vinyl Cache 9.1 reference lists.</li>
+      <li>Highlights <code>//</code> comments (a quote inside one no longer turns the rest of the file into a
+          string), long strings <code>{"..."}</code> and <code>"""..."""</code>, and inline C
+          <code>C{ ... }C</code> blocks.</li>
+    </ul>
     <b>0.4.1</b>
     <ul>
       <li><i>Help | VCL Config: Star on GitHub / Report Issue</i> opens the repository, the issue tracker or
