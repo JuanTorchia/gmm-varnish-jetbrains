@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 — 2026-12-13
+
+- Bundle VCL Config language server 0.5.1.
+- Accept `return (vcl(label))` in `vcl_recv` and `return (fail)` in `vcl_hash` and `vcl_purge`, as the Vinyl Cache 9.1 `vcl-step` reference lists, instead of warning about them.
+- Highlight `//` comments: a quote inside one no longer turns the rest of the file into a string.
+- Highlight long strings `{"..."}` and `"""..."""` across lines, inline C `C{ ... }C` blocks, and durations in weeks and years and sizes in terabytes; end plain strings at the end of their line and stop treating backslashes as escapes.
+- Add a multi-tenant `labels/default.vcl` example.
 ## 0.4.1 — 2026-12-13
 
 - Add **Help › VCL Config: Star on GitHub / Report Issue**, which opens the repository, the issue tracker or GitHub Discussions.
