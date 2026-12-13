@@ -22,7 +22,7 @@ plugins {
 }
 
 group = "net.gmmhub"
-version = project.findProperty("pluginVersion")?.toString() ?: "0.3.0"
+version = project.findProperty("pluginVersion")?.toString() ?: "0.4.0"
 
 repositories {
     mavenCentral()
@@ -167,8 +167,8 @@ intellijPlatform {
                 localIdes.split(",").forEach { local(file(it.trim())) }
             } else {
                 create(IntelliJPlatformType.IntellijIdea, "2026.1.4")
-                create(IntelliJPlatformType.IntellijIdea, "263.7307.44")
-                create(IntelliJPlatformType.PyCharm, "263.7307.50")
+                create(IntelliJPlatformType.IntellijIdea, "263.8311.190")
+                create(IntelliJPlatformType.PyCharm, "263.8311.194")
             }
         }
     }
