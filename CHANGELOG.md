@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-13
+
+- Bundle VCL Config language server 0.4.0.
+- Validate programs split with `include` as a whole: included files no longer ask for a `vcl 4.1;` declaration, accept VMODs imported by the main file, and count backends selected in other files of the program.
+- Do not report missing imports or unused backends in a fragment whose main file is not in the project.
+- Run the Plugin Verifier against the stable IntelliJ IDEA and PyCharm 2026.3.1.
+
 ## 0.3.0 — 2026-12-11
 
 - Bundle VCL Config language server 0.3.0.

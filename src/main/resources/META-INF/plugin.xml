@@ -42,17 +42,13 @@
     ]]></description>
 
     <change-notes><![CDATA[
-    <b>0.3.0</b>
+    <b>0.4.0</b>
     <ul>
-      <li>Bundles VCL Config language server 0.3.0.</li>
-      <li>Formatting is idempotent and keeps long strings (such as a <code>probe</code> <code>.request</code>),
-          inline C and comments byte for byte; braces inside strings and comments no longer change the indentation.</li>
-      <li>Adds the Vinyl Cache 9.1 variables <code>req0.*</code>, <code>beresp.esi_*</code>,
-          <code>resp.esi_include_onerror</code> and <code>resp.storage</code>, the <code>obj.hfm</code>,
-          <code>obj.hfp</code> and <code>obj.uncacheable</code> ban variables, <code>vcl_beresp_http10</code>
-          and the <code>QUERY</code> method.</li>
-      <li>Removes false positives for <code>return (error)</code> in backend subroutines and for client or
-          backend variables used outside <code>vcl_recv</code> or <code>vcl_backend_fetch</code>.</li>
+      <li>Bundles VCL Config language server 0.4.0.</li>
+      <li>Validates programs split with <code>include</code> as a whole: included files no longer ask for a
+          <code>vcl 4.1;</code> declaration, accept VMODs imported by the main file, and count backends
+          selected in other files of the program.</li>
+      <li>Does not report missing imports or unused backends in a fragment whose main file is not in the project.</li>
     </ul>
     ]]></change-notes>
 
