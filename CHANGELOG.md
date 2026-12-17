@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 — 2026-12-17
+
+- Bundle VCL Config language server 0.5.2.
+- With target Vinyl Cache 9.1, report `synthetic()` as removed, with a quick fix to `set resp.body += ...` (`beresp.body` in `vcl_backend_error`).
+- With target Vinyl Cache 9.1, warn about ACL entries written as IPv4-mapped IPv6 addresses (`"::ffff:10.0.0.1"`), which no longer match IPv4 clients.
+
 ## 0.4.2 — 2026-12-13
 
 - Bundle VCL Config language server 0.5.1.
