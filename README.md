@@ -12,7 +12,7 @@ Varnish and Vinyl Cache language intelligence inside IntelliJ IDEA, PyCharm, Web
 
 ## Install
 
-- [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37188-vcl-config) — select **Install**, or open **Settings › Plugins › Marketplace** and search for **VCL Config**.
+- [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37188-vcl-config) — select **Install**, or open **Settings › Plugins › Marketplace** and search for **Varnish VCL Config**.
 - Open source: if it helps you, [star it on GitHub](https://github.com/JuanTorchia/gmm-varnish-jetbrains) so others can find it.
 - [GMM Hub product page](https://gmmhub.net/products/vcl-config-jetbrains?utm_source=github&utm_medium=readme&utm_campaign=varnish-jetbrains).
 - Prefer VS Code, VSCodium or a compatible editor? Install from [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-varnish-vscode) or [Open VSX](https://open-vsx.org/extension/gmm/gmm-varnish-vscode).

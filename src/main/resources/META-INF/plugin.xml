@@ -1,13 +1,13 @@
 <idea-plugin url="https://github.com/JuanTorchia/gmm-varnish-jetbrains">
     <id>net.gmmhub.vcl</id>
-    <name>VCL Config</name>
+    <name>Varnish VCL Config</name>
     <vendor email="me@juanchi.dev" url="https://github.com/JuanTorchia/gmm-varnish-jetbrains">GMM Software Solutions</vendor>
 
     <description><![CDATA[
-    <a href="https://github.com/JuanTorchia/gmm-varnish-jetbrains">Open source on GitHub</a>. If it helps you, a star helps others find it.
+    Varnish VCL Config adds Varnish Configuration Language (VCL) and Vinyl Cache editing to IntelliJ IDEA,
+    PyCharm, WebStorm and other JetBrains IDEs, with highlighting, validation, completion and navigation.
     <br/><br/>
-    Language support for Varnish Configuration Language (VCL) and Vinyl Cache in IntelliJ IDEA,
-    PyCharm, WebStorm and other JetBrains IDEs.
+    <a href="https://github.com/JuanTorchia/gmm-varnish-jetbrains">Open source on GitHub</a>. If it helps you, a star helps others find it.
     <br/><br/>
     <b>Features</b>
     <ul>
@@ -44,6 +44,10 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.4.4</b>
+    <ul>
+      <li>Rename the Marketplace listing to Varnish VCL Config so it is easier to find. Plugin ID, settings and features are unchanged.</li>
+    </ul>
     <b>0.4.3</b>
     <ul>
       <li>Bundles VCL Config language server 0.5.2.</li>
