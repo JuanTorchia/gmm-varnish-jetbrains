@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4 — 2026-12-17
+
+- Rename the Marketplace listing to Varnish VCL Config so it is easier to find. Plugin ID, settings and features are unchanged.
+
 ## 0.4.3 — 2026-12-17
 
 - Bundle VCL Config language server 0.5.2.
