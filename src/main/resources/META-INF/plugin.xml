@@ -11,7 +11,7 @@
     <br/><br/>
     <b>Features</b>
     <ul>
-      <li>VCL 4.0/4.1, Varnish Cache 7.7 and Vinyl Cache 9.0/9.1 syntax highlighting and validation targets.</li>
+      <li>VCL 4.0/4.1, Varnish Cache 7.7/8.0 and Vinyl Cache 9.0/9.1 syntax highlighting and validation targets.</li>
       <li>Live parse diagnostics and validation of return actions for each built-in subroutine.</li>
       <li>Context-aware completion for <code>req</code>, <code>bereq</code>, <code>beresp</code>,
           <code>resp</code>, <code>obj</code>, return actions, and every VMOD bundled with Vinyl Cache
@@ -44,6 +44,18 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.4.5</b>
+    <ul>
+      <li>Bundles VCL Config language server 0.5.4.</li>
+      <li>No more false brace errors when a <code>{</code> or <code>}</code> sits in a string, a long string, inline C or a
+          <code>//</code> or <code>/* */</code> comment, or after a <code>#</code> inside a string such as <code>"\#"</code>.</li>
+      <li>Adds the Varnish Cache 8.0 target, with <code>vcl_backend_refresh</code>, <code>return (merge)</code>,
+          <code>obj_stale.*</code> and <code>beresp.was_304</code> (also on Vinyl Cache 9.0/9.1).</li>
+      <li>Warns about <code>sub vcl_*</code> names the selected target does not define, such as a misspelled
+          <code>vcl_recive</code>.</li>
+      <li>Checks return actions against the selected target: <code>return (miss)</code> in <code>vcl_hit</code> is valid on
+          VCL 4.1, <code>return (fetch)</code> on VCL 4.0 and 4.1.</li>
+    </ul>
     <b>0.4.4</b>
     <ul>
       <li>Rename the Marketplace listing to Varnish VCL Config so it is easier to find. Plugin ID, settings and features are unchanged.</li>

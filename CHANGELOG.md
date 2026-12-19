@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.5 — 2026-12-19
+
+- Bundle VCL Config language server 0.5.4.
+- Stop reporting false brace errors when a `{` or `}` sits in a string, a long string `{"..."}`, inline C or a `//` or `/* */` comment, or after a `#` inside a string such as `"\#"`.
+- Add the Varnish Cache 8.0 target, with `vcl_backend_refresh`, `return (merge)`, `obj_stale.*` and `beresp.was_304` (also accepted on Vinyl Cache 9.0/9.1).
+- Warn about `sub vcl_*` names the selected target does not define, such as a misspelled `vcl_recive`.
+- Check return actions against the selected target: `return (miss)` in `vcl_hit` is valid on VCL 4.1, `return (fetch)` on VCL 4.0 and 4.1.
+
 ## 0.4.4 — 2026-12-17
 
 - Rename the Marketplace listing to Varnish VCL Config so it is easier to find. Plugin ID, settings and features are unchanged.
