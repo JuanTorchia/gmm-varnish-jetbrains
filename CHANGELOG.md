@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.6 — 2026-12-21
+
+- Bundle VCL Config language server 0.5.6.
+- Resolve `include +glob "./conf.d/*.vcl";` (Varnish 7.0 and later) relative to the including file and its parent folders. Files it matches no longer ask for a `vcl 4.1;` declaration and see the imports and backends of the rest of the program.
+
 ## 0.4.5 — 2026-12-19
 
 - Bundle VCL Config language server 0.5.4.
