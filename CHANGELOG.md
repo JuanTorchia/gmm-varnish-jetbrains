@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Document public quality evidence and the stable release policy: changes accumulate on `main`, stable releases are limited to Mondays and at most one per week, the same green candidate commit is observed for 72 hours, and only a CVE remediation or critical crash fix may bypass the cadence. No EAP channel is configured.
 - Bundle VCL Config language server 0.5.7. Its only change is VS Code Workspace Trust support; the bundled server and grammar behave the same in JetBrains IDEs.
 
 ## 0.4.6 — 2026-12-21

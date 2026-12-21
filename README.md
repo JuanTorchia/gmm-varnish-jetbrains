@@ -5,6 +5,8 @@ Varnish and Vinyl Cache language intelligence inside IntelliJ IDEA, PyCharm, Web
 [![JetBrains Plugin](https://img.shields.io/jetbrains/plugin/v/37188-vcl-config?logo=jetbrains)](https://plugins.jetbrains.com/plugin/37188-vcl-config)
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/37188-vcl-config)](https://plugins.jetbrains.com/plugin/37188-vcl-config)
 [![Build](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/build.yml/badge.svg)](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/build.yml)
+[![CodeQL](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/codeql.yml/badge.svg)](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/codeql.yml)
+[![Bundled server drift](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/server-pin-check.yml/badge.svg)](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/server-pin-check.yml)
 [![GitHub stars](https://img.shields.io/github/stars/JuanTorchia/gmm-varnish-jetbrains?style=social)](https://github.com/JuanTorchia/gmm-varnish-jetbrains)
 [![License](https://img.shields.io/github/license/JuanTorchia/gmm-varnish-jetbrains)](LICENSE)
 
@@ -18,6 +20,12 @@ Varnish and Vinyl Cache language intelligence inside IntelliJ IDEA, PyCharm, Web
 - Prefer VS Code, VSCodium or a compatible editor? Install from [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gmm.gmm-varnish-vscode) or [Open VSX](https://open-vsx.org/extension/gmm/gmm-varnish-vscode).
 
 Requires a JetBrains IDE based on build **261.26222 or newer** and **Node.js 22+** to run the bundled language server. Syntax highlighting remains available without Node.js.
+
+## Quality evidence and release cadence
+
+Changes accumulate on [`main`](https://github.com/JuanTorchia/gmm-varnish-jetbrains/commits/main) and under [Unreleased](CHANGELOG.md#unreleased) without publishing a version for every merge. Stable releases are limited to Mondays and at most one per week. A candidate must keep the same commit and required checks green for 72 hours; only a CVE remediation or a critical crash fix may bypass that schedule or observation window.
+
+The public evidence comes from [Build](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/build.yml), [CodeQL](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/codeql.yml), and a candidate-specific [bundled-server drift](https://github.com/JuanTorchia/gmm-varnish-jetbrains/actions/workflows/server-pin-check.yml) run. No EAP channel is configured. See the [release policy](docs/RELEASE_POLICY.md), [changelog](CHANGELOG.md), [releases](https://github.com/JuanTorchia/gmm-varnish-jetbrains/releases), [contribution guide](CONTRIBUTING.md), [security policy](SECURITY.md), and [dependency health](docs/DEPENDENCY_HEALTH.md).
 
 ## Features and examples
 
