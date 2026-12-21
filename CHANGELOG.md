@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Bundle VCL Config language server 0.5.7. Its only change is VS Code Workspace Trust support; the bundled server and grammar behave the same in JetBrains IDEs.
+
 ## 0.4.6 — 2026-12-21
 
 - Bundle VCL Config language server 0.5.6.
