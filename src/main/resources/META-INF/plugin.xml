@@ -44,6 +44,12 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.4.6</b>
+    <ul>
+      <li>Bundles VCL Config language server 0.5.6.</li>
+      <li>Resolves <code>include +glob "./conf.d/*.vcl";</code> (Varnish 7.0 and later): matched files no longer ask for a
+          <code>vcl 4.1;</code> declaration and see the imports and backends of the rest of the program.</li>
+    </ul>
     <b>0.4.5</b>
     <ul>
       <li>Bundles VCL Config language server 0.5.4.</li>
