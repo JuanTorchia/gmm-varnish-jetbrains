@@ -36,18 +36,19 @@ The public evidence comes from [Build](https://github.com/JuanTorchia/gmm-varnis
 | Go to Declaration for backends, ACLs, subroutines and includes | [`examples/includes/default.vcl`](examples/includes/default.vcl) | Split VCL with an included backend definition. |
 | Common-mistake lint | [`examples/diagnostics/broken.vcl`](examples/diagnostics/broken.vcl) | Invalid returns, missing VMOD imports and variable-context errors. |
 | Varnish → Vinyl Cache 9.x checks | [`examples/migration/vinyl-9.vcl`](examples/migration/vinyl-9.vcl) | Removed and deprecated variables and removed `std` functions with actionable diagnostics. |
+| Varnish Cache 9.1 target | [`examples/varnish-9/default.vcl`](examples/varnish-9/default.vcl) | The `tls` VMOD, `vcl_req_range` and the removed `synthetic()`. |
 | Context-aware completion | [`examples/completion/starter.vcl`](examples/completion/starter.vcl) | Built-in subroutines, variables, actions and VMOD functions. |
 
 Every example is commented for people and opened by the real bundled language server in CI. Expected diagnostics are asserted from `# EXPECT:` annotations; see the [examples guide](examples/README.md).
 
 ## Features
 
-- VCL 4.0/4.1, Varnish Cache 7.7, Varnish Cache 8.0, Vinyl Cache 9.0 and Vinyl Cache 9.1 targets.
+- VCL 4.0/4.1, Varnish Cache 7.7, 8.0, 9.0 and 9.1, and Vinyl Cache 9.0 and 9.1 targets. The official `varnish` Docker image runs Varnish Cache 9.1.
 - Live parse diagnostics, return-action validation and variable availability/read-write checks.
-- Context-aware completion and hover documentation for variables, actions and the VMODs bundled with Vinyl Cache (`std`, `directors`, `blob`, `cookie`, `h2`, `math`, `proxy`, `purge`, `unix`), with signatures generated from the official `.vcc` interface files.
+- Context-aware completion and hover documentation for variables, actions and the VMODs bundled with Varnish Cache and Vinyl Cache (`std`, `directors`, `blob`, `cookie`, `h2`, `math`, `proxy`, `purge`, `unix` and, on Varnish Cache 9, `tls`), with signatures generated from the official `.vcc` interface files.
 - Go to Declaration for backends, ACLs, subroutines and includes.
 - Lint for deprecated syntax, missing imports, unknown VMOD functions, functions newer than the selected target, and unused backends (`.add_backend()` counts as use).
-- Varnish-to-Vinyl 9 migration checks, including the `std` functions removed in Varnish Cache 8.0, and Reformat Code support.
+- Varnish Cache 9 and Vinyl Cache 9 upgrade checks, including the `std` functions removed in Varnish Cache 8.0, and Reformat Code support.
 
 ## Settings
 
@@ -56,10 +57,10 @@ Open **Settings › Languages & Frameworks › VCL Config**.
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | Project target runtime | Same as all projects | Override the target only for the current project. |
-| All-project target runtime | Vinyl Cache 9.0 | Choose Varnish 4.0/4.1, Varnish 7.7, Varnish 8.0, Vinyl 9.0 or Vinyl 9.1 semantics. |
+| All-project target runtime | Vinyl Cache 9.0 | Choose Varnish 4.0/4.1, Varnish 7.7, Varnish 8.0, Varnish 9.0/9.1, Vinyl 9.0 or Vinyl 9.1 semantics. |
 | Node.js executable | From `PATH` | Select a Node.js 22+ executable when automatic detection is unsuitable. |
 | Validate VCL files | On | Enable live diagnostics. |
-| Check Varnish to Vinyl Cache 9.x upgrades | On | Enable removed/deprecated migration findings. |
+| Check Varnish Cache 9.x and Vinyl Cache 9.x upgrades | On | Enable removed/deprecated migration findings. |
 | Complete variables, VMOD functions, and return actions | On | Enable context-aware completion. |
 
 This table is mapped directly to `VclSettings` and `VclConfigurable`; tests protect defaults and persistence.

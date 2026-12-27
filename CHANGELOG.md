@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add the Varnish Cache 9.0 and 9.1 targets, the releases of the official `varnish` Docker image: `synthetic()` is reported as removed on 9.1 with its quick fix, `sub vcl_req_range` is accepted, and the `tls` VMOD has completion, hover and validation.
 - Document public quality evidence and the stable release policy: changes accumulate on `main`, stable releases are limited to Mondays and at most one per week, the same green candidate commit is observed for 72 hours, and only a CVE remediation or critical crash fix may bypass the cadence. No EAP channel is configured.
 - Bundle VCL Config language server 0.5.7. Its only change is VS Code Workspace Trust support; the bundled server and grammar behave the same in JetBrains IDEs.
 

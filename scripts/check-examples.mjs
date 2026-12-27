@@ -6,13 +6,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const examples = path.join(root, 'examples');
 const serverFile = path.join(root, 'build/vcl-server/extension/server/out/server.js');
-const files = ['reverse-proxy/default.vcl', 'directors/default.vcl', 'includes/default.vcl', 'includes/backends.vcl', 'diagnostics/broken.vcl', 'migration/vinyl-9.vcl', 'completion/starter.vcl', 'labels/default.vcl'];
+const files = ['reverse-proxy/default.vcl', 'directors/default.vcl', 'includes/default.vcl', 'includes/backends.vcl', 'diagnostics/broken.vcl', 'migration/vinyl-9.vcl', 'completion/starter.vcl', 'labels/default.vcl', 'varnish-9/default.vcl'];
 if (!fs.existsSync(serverFile)) throw new Error('Bundled language server is missing; run ./gradlew extractLanguageServer first');
 
 const child = spawn(process.execPath, [serverFile, '--stdio'], { stdio: ['pipe', 'pipe', 'pipe'] });
 let stdout = Buffer.alloc(0);
 let stderr = '';
 let nextId = 1;
+let target = 'vinyl-9.0';
+let configured = () => {};
 const pending = new Map();
 const diagnostics = new Map();
 const diagnosticWaiters = new Map();
@@ -43,8 +45,9 @@ function respond(id, result) { send({ jsonrpc: '2.0', id, result }); }
 
 function handle(message) {
   if (message.method === 'workspace/configuration' && message.id !== undefined) {
-    const config = { target: 'vinyl-9.0', validate: { enable: true }, completion: { enable: true }, upgradeChecks: true };
+    const config = { target, validate: { enable: true }, completion: { enable: true }, upgradeChecks: true };
     respond(message.id, (message.params?.items ?? []).map(() => config));
+    configured();
     return;
   }
   if (message.method === 'textDocument/publishDiagnostics') {
@@ -87,6 +90,14 @@ function waitForDiagnostics(uri) {
     }, 10_000).unref();
   });
 }
+/** Resolves once the server has read the new target. */
+async function selectTarget(wanted) {
+  if (wanted === target) return;
+  target = wanted;
+  const read = new Promise((resolve) => { configured = resolve; });
+  notify('workspace/didChangeConfiguration', { settings: {} });
+  await read;
+}
 function expected(text) {
   return [...text.matchAll(/# EXPECT:\s*([^\n]+)/g)].flatMap((match) => match[1].trim().split(/\s+/)).sort();
 }
@@ -99,6 +110,7 @@ try {
     const file = path.join(examples, relative);
     const uri = pathToFileURL(file).href;
     const text = fs.readFileSync(file, 'utf8');
+    await selectTarget(/^# TARGET:\s*(\S+)/m.exec(text)?.[1] ?? 'vinyl-9.0');
     notify('textDocument/didOpen', { textDocument: { uri, languageId: 'vcl', version: 1, text } });
     const actual = (await waitForDiagnostics(uri)).filter((item) => item.severity <= 2).map((item) => String(item.code)).sort();
     const wanted = expected(text);

@@ -47,6 +47,8 @@ class VclSettings : SimplePersistentStateComponent<VclSettings.SettingsState>(Se
             "varnish-4.1" to "Varnish VCL 4.1",
             "varnish-7.7" to "Varnish Cache 7.7",
             "varnish-8.0" to "Varnish Cache 8.0",
+            "varnish-9.0" to "Varnish Cache 9.0",
+            "varnish-9.1" to "Varnish Cache 9.1",
             "vinyl-9.0" to "Vinyl Cache 9.0 (recommended)",
             "vinyl-9.1" to "Vinyl Cache 9.1",
         )
