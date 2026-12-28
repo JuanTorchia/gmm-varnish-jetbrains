@@ -2,9 +2,27 @@
 
 ## Unreleased
 
-- Document public quality evidence and the stable release policy: changes accumulate on `main`, stable releases are limited to Mondays and at most one per week, the same green candidate commit is observed for 72 hours, and only a CVE remediation or critical crash fix may bypass the cadence. No EAP channel is configured.
-- Bundle VCL Config language server 0.5.7. Its only change is VS Code Workspace Trust support; the bundled server and grammar behave the same in JetBrains IDEs.
-- New plugin icon, part of the shared GMM icon set.
+### Varnish Cache 9
+
+- Add the Varnish Cache 9.0 and 9.1 targets. The official `varnish` Docker image runs Varnish Cache 9.1: select that target for it.
+- With target Varnish Cache 9.1, report the removed `synthetic()` action, with a quick fix, and accept `sub vcl_req_range`.
+- Apply the upgrade checks and new variables of the 9.x releases to the Varnish Cache 9 targets as well as to Vinyl Cache 9.
+- Add the `tls` VMOD of Varnish Cache 9 to completion, hover and validation. It is reported on Vinyl Cache and on older targets.
+
+### Diagnostics and hover
+
+- Messages about newer features name the release you need, for example `req0.url requires Varnish Cache 9.1 or Vinyl Cache 9.1.`
+- Hover shows the missing descriptions of `std.rfc_ttl()` and the `h2` functions.
+
+### Reformat Code
+
+- Indent the continuation lines of a condition or call split over several lines, instead of flattening them to the column of the statement.
+- Use tabs when the code style is set to indent with tabs.
+
+### Appearance and bundled server
+
+- New plugin icon.
+- Bundle VCL Config language server 0.6.0.
 
 ## 0.4.6 — 2026-12-21
 
