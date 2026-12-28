@@ -44,6 +44,20 @@
     ]]></description>
 
     <change-notes><![CDATA[
+    <b>0.5.0</b>
+    <ul>
+      <li>Adds the Varnish Cache 9.0 and 9.1 targets. The official <code>varnish</code> Docker image runs Varnish Cache 9.1:
+          select that target for it.</li>
+      <li>With target Varnish Cache 9.1, reports the removed <code>synthetic()</code> action, with a quick fix, and accepts
+          <code>sub vcl_req_range</code>.</li>
+      <li>Adds the <code>tls</code> VMOD of Varnish Cache 9 to completion, hover and validation.</li>
+      <li>Applies the 9.x upgrade checks and new variables to the Varnish Cache 9 targets, and names the release a newer
+          feature needs in its message.</li>
+      <li>Reformat Code indents the continuation lines of conditions and calls split over several lines, and uses tabs when
+          the code style is set to indent with tabs.</li>
+      <li>New plugin icon.</li>
+      <li>Bundles VCL Config language server 0.6.0.</li>
+    </ul>
     <b>0.4.6</b>
     <ul>
       <li>Bundles VCL Config language server 0.5.6.</li>
